@@ -40,7 +40,11 @@ Label and receipt printers with a network port (9100) need no driver: enter thei
 
 ## What has been tested
 
-Frappe 15 and 16 with wkhtmltopdf, Chrome and PlutoPrint; the agent on Linux, and its Windows part under Wine. Real Windows, macOS and a range of real printers are still to come. Reports are welcome.
+Frappe 15 and 16 with wkhtmltopdf, Chrome and PlutoPrint; the agent on Linux and on Windows Server 2025, with a PDF printer and a stand-in for a label printer. A range of real printers is still to come. Reports are welcome.
+
+## Help
+
+[Guide](docs/guide.md) · [Support](docs/support.md) · [Privacy](docs/privacy.md) · [Terms](docs/terms.md)
 
 ## Tests
 

@@ -180,13 +180,12 @@ def test_pdf(lines: list[str], printer) -> bytes:
 	body = f"BT /F1 {size:.1f} Tf {size * 1.4:.1f} TL {size:.1f} {height - size * 2:.1f} Td "
 	body += " ".join(f"({escape(line)}) Tj T*" for line in lines) + " ET"
 	stream = body.encode("cp1252")
+	page = f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {width:.1f} {height:.1f}] /Contents 4 0 R "
+	page += "/Resources << /Font << /F1 5 0 R >> >> >>"
 	objects = [
 		b"<< /Type /Catalog /Pages 2 0 R >>",
 		b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-		(
-			f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {width:.1f} {height:.1f}] /Contents 4 0 R "
-			"/Resources << /Font << /F1 5 0 R >> >> >>"
-		).encode(),
+		page.encode(),
 		b"<< /Length %d >>\nstream\n%s\nendstream" % (len(stream), stream),
 		b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
 	]
