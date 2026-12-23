@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Print Relay">
+  <rect width="512" height="512" rx="112" fill="#1f3a5f"/>
+  <path d="M168 128h176v72H168z" fill="#9fc3ea"/>
+  <rect x="116" y="188" width="280" height="140" rx="22" fill="#fff"/>
+  <circle cx="356" cy="224" r="13" fill="#2fb170"/>
+  <path d="M168 280h176v112H168z" fill="#9fc3ea"/>
+  <path d="M196 316h120M196 350h78" stroke="#1f3a5f" stroke-width="14" stroke-linecap="round"/>
+</svg>

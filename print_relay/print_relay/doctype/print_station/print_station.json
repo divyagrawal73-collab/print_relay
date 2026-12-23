@@ -1,0 +1,179 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:station_name",
+ "creation": "2026-12-23 14:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "station_name",
+  "enabled",
+  "column_break_1",
+  "last_contact",
+  "platform",
+  "agent_version",
+  "setup_section",
+  "setup_html",
+  "printers_section",
+  "printers_html",
+  "detected_printers",
+  "access_section",
+  "user",
+  "api_key",
+  "api_secret",
+  "bell"
+ ],
+ "fields": [
+  {
+   "description": "For example: Shop counter, Warehouse, Kitchen",
+   "fieldname": "station_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Enabled"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_contact",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Last seen",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "platform",
+   "fieldtype": "Data",
+   "label": "Computer",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "agent_version",
+   "fieldtype": "Data",
+   "label": "Agent version",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "fieldname": "setup_section",
+   "fieldtype": "Section Break",
+   "label": "Set up the computer"
+  },
+  {
+   "fieldname": "setup_html",
+   "fieldtype": "HTML"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "fieldname": "printers_section",
+   "fieldtype": "Section Break",
+   "label": "Printers"
+  },
+  {
+   "fieldname": "printers_html",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "detected_printers",
+   "fieldtype": "Small Text",
+   "hidden": 1,
+   "label": "Printers found on this computer",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "access_section",
+   "fieldtype": "Section Break",
+   "hidden": 1,
+   "label": "Access"
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "User",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "api_key",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "API Key",
+   "no_copy": 1,
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "api_secret",
+   "fieldtype": "Password",
+   "hidden": 1,
+   "label": "API Secret",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "bell",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Bell",
+   "no_copy": 1,
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [
+  {
+   "group": "Printing",
+   "link_doctype": "Station Printer",
+   "link_fieldname": "station"
+  },
+  {
+   "group": "Printing",
+   "link_doctype": "Print Relay Job",
+   "link_fieldname": "station"
+  }
+ ],
+ "modified": "2026-12-23 20:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Print Relay",
+ "name": "Print Station",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "station_name",
+ "track_changes": 1
+}

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+node_modules/
+print_relay/public/dist
+.DS_Store

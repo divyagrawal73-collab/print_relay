@@ -1,0 +1,42 @@
+[project]
+name = "print_relay"
+description = "Print documents straight to your printers, without the print dialog"
+authors = [{ name = "Print Relay" }]
+requires-python = ">=3.10"
+readme = "README.md"
+license = { file = "license.txt" }
+dynamic = ["version"]
+dependencies = []
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=15.0.0,<17.0.0"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+exclude = ["**/doctype/*/boilerplate/*.py"]
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "I", "UP", "B", "RUF", "S", "SIM"]
+ignore = [
+	"E501",   # the formatter takes care of line length
+	"W191",   # tabs, as in Frappe
+	"RUF012", # Frappe reads plain class attributes
+	"S101",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# The agent runs lp, launchctl and the like with fixed commands and no shell,
+# and it has to work on Python 3.8.
+"print_relay/public/agent/agent.py" = ["S603", "S607", "S310", "UP", "SIM115"]
+"tests/**" = ["S", "SIM115"]
+"print_relay/tests/**" = ["S"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "tab"
+docstring-code-format = true

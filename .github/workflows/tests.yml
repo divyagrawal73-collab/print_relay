@@ -1,0 +1,91 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet ruff semgrep
+      - run: ruff check . && ruff format --check .
+      - run: git clone --quiet --depth 1 https://github.com/frappe/semgrep-rules ../semgrep-rules
+      - run: semgrep --error --metrics off --config ../semgrep-rules/rules --config r/python.lang.correctness .
+
+  agent:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.9", "3.14"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -v -s tests/agent
+
+  server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {frappe: version-15, python: "3.11", node: "20", mariadb: "10.11"}
+          - {frappe: version-16, python: "3.14", node: "24", mariadb: "11.8"}
+    services:
+      mariadb:
+        image: mariadb:${{ matrix.mariadb }}
+        env:
+          MARIADB_ROOT_PASSWORD: root
+        ports: ["3306:3306"]
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-retries=20
+      redis-cache:
+        image: redis:7-alpine
+        ports: ["13000:6379"]
+      redis-queue:
+        image: redis:7-alpine
+        ports: ["11000:6379"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Make a site
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq mariadb-client
+          npm install --global --silent yarn
+          pip install --quiet frappe-bench uv
+          bench init --skip-redis-config-generation --skip-assets --frappe-branch ${{ matrix.frappe }} ~/bench
+          cd ~/bench
+          bench set-config -g db_host 127.0.0.1
+          bench set-config -g redis_cache redis://127.0.0.1:13000
+          bench set-config -g redis_queue redis://127.0.0.1:11000
+          bench set-config -g redis_socketio redis://127.0.0.1:13000
+          bench get-app --skip-assets "$GITHUB_WORKSPACE"
+          bench new-site test.localhost --mariadb-user-host-login-scope=% --db-root-password root --admin-password admin
+          bench --site test.localhost install-app print_relay
+          bench --site test.localhost set-config allow_tests true
+      - name: Test
+        working-directory: /home/runner/bench
+        run: bench --site test.localhost run-tests --app print_relay

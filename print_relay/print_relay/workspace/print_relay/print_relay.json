@@ -1,0 +1,158 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"pr-head\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Print Relay</b></span>\", \"col\": 12}}, {\"id\": \"pr-s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Print Stations\", \"col\": 3}}, {\"id\": \"pr-s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Printers\", \"col\": 3}}, {\"id\": \"pr-s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rules\", \"col\": 3}}, {\"id\": \"pr-s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Not printed\", \"col\": 3}}, {\"id\": \"pr-s4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"All jobs\", \"col\": 3}}, {\"id\": \"pr-gap\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"pr-c1\", \"type\": \"card\", \"data\": {\"card_name\": \"Set up\", \"col\": 4}}, {\"id\": \"pr-c2\", \"type\": \"card\", \"data\": {\"card_name\": \"Print formats\", \"col\": 4}}]",
+ "creation": "2026-12-23 14:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "printer",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "Print Relay",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Set up",
+   "link_count": 4,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Print Station",
+   "link_count": 0,
+   "link_to": "Print Station",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Station Printer",
+   "link_count": 0,
+   "link_to": "Station Printer",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Auto Print Rule",
+   "link_count": 0,
+   "link_to": "Auto Print Rule",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Print Relay Settings",
+   "link_count": 0,
+   "link_to": "Print Relay Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Print formats",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Print Format",
+   "link_count": 0,
+   "link_to": "Print Format",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Letter Head",
+   "link_count": 0,
+   "link_to": "Letter Head",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Print Settings",
+   "link_count": 0,
+   "link_to": "Print Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-23 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Print Relay",
+ "name": "Print Relay",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "sequence_id": 60.0,
+ "shortcuts": [
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Print Stations",
+   "link_to": "Print Station",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Printers",
+   "link_to": "Station Printer",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "label": "Rules",
+   "link_to": "Auto Print Rule",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "List",
+   "label": "Not printed",
+   "link_to": "Print Relay Job",
+   "type": "DocType",
+   "stats_filter": "[[\"Print Relay Job\", \"status\", \"in\", [\"Failed\", \"Unclear\", \"Expired\"]]]",
+   "format": "{}"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "All jobs",
+   "link_to": "Print Relay Job",
+   "type": "DocType"
+  }
+ ],
+ "title": "Print Relay"
+}

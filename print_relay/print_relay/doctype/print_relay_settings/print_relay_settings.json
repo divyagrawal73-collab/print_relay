@@ -1,0 +1,93 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-23 14:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "notify_user",
+  "column_break_1",
+  "expire_after",
+  "keep_files_for",
+  "poll_every",
+  "station_user"
+ ],
+ "fields": [
+  {
+   "default": "1",
+   "description": "Turn this off to stop all printing at once. Waiting jobs are kept until they expire.",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Printing is on"
+  },
+  {
+   "default": "1",
+   "fieldname": "notify_user",
+   "fieldtype": "Check",
+   "label": "Tell people when their document did not print"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "30",
+   "description": "A job that could not be printed within this time is dropped, so that a computer that was switched off does not print yesterday's papers.",
+   "fieldname": "expire_after",
+   "fieldtype": "Int",
+   "label": "Give up after (minutes)",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "description": "0 deletes the file as soon as it is printed. Keep files for a few days if you want to look at what was sent to the printer.",
+   "fieldname": "keep_files_for",
+   "fieldtype": "Int",
+   "label": "Keep print files for (days)",
+   "non_negative": 1
+  },
+  {
+   "default": "2",
+   "description": "Between 1 and 60. Looking costs your site next to nothing, because the agent only reads a tiny file.",
+   "fieldname": "poll_every",
+   "fieldtype": "Int",
+   "label": "Look for new jobs every (seconds)",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "station_user",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Station User",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-23 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Print Relay",
+ "name": "Print Relay Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

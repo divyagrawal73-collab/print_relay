@@ -1,0 +1,173 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2026-12-23 14:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "enabled",
+  "when_section",
+  "document_type",
+  "event",
+  "only_once",
+  "column_break_1",
+  "condition",
+  "what_section",
+  "print_format",
+  "copies",
+  "copies_field",
+  "column_break_2",
+  "printer",
+  "letter_head",
+  "no_letterhead",
+  "language"
+ ],
+ "fields": [
+  {
+   "description": "For example: Kitchen ticket for restaurant orders",
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Enabled"
+  },
+  {
+   "fieldname": "when_section",
+   "fieldtype": "Section Break",
+   "label": "When"
+  },
+  {
+   "fieldname": "document_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Document Type",
+   "options": "DocType",
+   "reqd": 1
+  },
+  {
+   "default": "Submitted",
+   "fieldname": "event",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Is",
+   "options": "Submitted\nCreated\nSaved\nChanged after submitting\nCancelled",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "only_once",
+   "fieldtype": "Check",
+   "label": "Only once for each document"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Optional. For example: <code>doc.pos_profile == \"Main shop\"</code> or <code>doc.grand_total &gt; 1000</code>",
+   "fieldname": "condition",
+   "fieldtype": "Code",
+   "label": "Condition",
+   "options": "PythonExpression",
+   "max_height": "6rem"
+  },
+  {
+   "fieldname": "what_section",
+   "fieldtype": "Section Break",
+   "label": "Print"
+  },
+  {
+   "description": "Leave empty for the default format of the document type",
+   "fieldname": "print_format",
+   "fieldtype": "Link",
+   "label": "Print Format",
+   "options": "Print Format"
+  },
+  {
+   "default": "1",
+   "fieldname": "copies",
+   "fieldtype": "Int",
+   "label": "Copies",
+   "non_negative": 1
+  },
+  {
+   "description": "Optional. A number field of the document, for example <code>total_qty</code>. It replaces the number above.",
+   "fieldname": "copies_field",
+   "fieldtype": "Autocomplete",
+   "label": "Copies from field"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "printer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Printer",
+   "options": "Station Printer",
+   "reqd": 1
+  },
+  {
+   "description": "Leave empty for the document's own letter head",
+   "fieldname": "letter_head",
+   "fieldtype": "Link",
+   "label": "Letter Head",
+   "options": "Letter Head"
+  },
+  {
+   "default": "0",
+   "fieldname": "no_letterhead",
+   "fieldtype": "Check",
+   "label": "Print without letter head"
+  },
+  {
+   "description": "Leave empty for the document's own language",
+   "fieldname": "language",
+   "fieldtype": "Link",
+   "label": "Language",
+   "options": "Language"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-23 15:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Print Relay",
+ "name": "Auto Print Rule",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}
