@@ -1,0 +1,73 @@
+Python 3.12.10
+test_dead_printer_does_not_hold_up_another (test_agent.TestNetworkPrinter.test_dead_printer_does_not_hold_up_another) ... ok
+test_only_printer_ports (test_agent.TestNetworkPrinter.test_only_printer_ports) ... ok
+test_only_printers_on_the_local_network (test_agent.TestNetworkPrinter.test_only_printers_on_the_local_network) ... ok
+test_pdf_to_a_bare_network_printer_is_refused (test_agent.TestNetworkPrinter.test_pdf_to_a_bare_network_printer_is_refused) ... ok
+test_printer_that_is_off_can_be_retried (test_agent.TestNetworkPrinter.test_printer_that_is_off_can_be_retried) ... ok
+test_raw_job_over_the_network (test_agent.TestNetworkPrinter.test_raw_job_over_the_network) ... ok
+test_a_cancelled_job_is_not_fetched_again_and_again (test_agent.TestNeverTwiceNeverLost.test_a_cancelled_job_is_not_fetched_again_and_again) ... ok
+test_a_printer_that_is_off_is_tried_once_and_the_line_keeps_its_order (test_agent.TestNeverTwiceNeverLost.test_a_printer_that_is_off_is_tried_once_and_the_line_keeps_its_order) ... ok
+test_a_wrong_job_does_not_hold_up_the_next (test_agent.TestNeverTwiceNeverLost.test_a_wrong_job_does_not_hold_up_the_next) ... ok
+test_damaged_file_is_not_printed (test_agent.TestNeverTwiceNeverLost.test_damaged_file_is_not_printed) ... ok
+test_damaged_journal_is_kept_and_the_agent_still_starts (test_agent.TestNeverTwiceNeverLost.test_damaged_journal_is_kept_and_the_agent_still_starts) ... ok
+test_journal_does_not_grow_forever (test_agent.TestNeverTwiceNeverLost.test_journal_does_not_grow_forever) ... ok
+test_lost_answer_to_poll (test_agent.TestNeverTwiceNeverLost.test_lost_answer_to_poll) ... ok
+test_lost_answer_when_reporting (test_agent.TestNeverTwiceNeverLost.test_lost_answer_when_reporting) ... ok
+test_restart_does_not_print_again (test_agent.TestNeverTwiceNeverLost.test_restart_does_not_print_again) ... ok
+test_short_drop_during_download_is_retried (test_agent.TestNeverTwiceNeverLost.test_short_drop_during_download_is_retried) ... ok
+test_site_that_forgot_the_result_gets_it_again (test_agent.TestNeverTwiceNeverLost.test_site_that_forgot_the_result_gets_it_again) ... ok
+test_uncertain_print_is_reported_as_unknown (test_agent.TestNeverTwiceNeverLost.test_uncertain_print_is_reported_as_unknown) ... ok
+test_unexpected_error_while_printing_is_unknown (test_agent.TestNeverTwiceNeverLost.test_unexpected_error_while_printing_is_unknown) ... ok
+test_bad_options_and_names_are_refused (test_agent.TestPrinting.test_bad_options_and_names_are_refused) ... ok
+test_copies_are_limited (test_agent.TestPrinting.test_copies_are_limited) ... ok
+test_jobs_of_one_printer_print_in_order (test_agent.TestPrinting.test_jobs_of_one_printer_print_in_order) ... ok
+test_leaves_no_files_behind (test_agent.TestPrinting.test_leaves_no_files_behind) ... ok
+test_prints_once_and_reports (test_agent.TestPrinting.test_prints_once_and_reports) ... ok
+test_raw_job_keeps_every_byte (test_agent.TestPrinting.test_raw_job_keeps_every_byte) ... ok
+test_sends_key_printers_and_version (test_agent.TestPrinting.test_sends_key_printers_and_version) ... ok
+test_unknown_kind_is_refused (test_agent.TestPrinting.test_unknown_kind_is_refused) ... ok
+test_lp_command (test_agent.TestRealProcess.test_lp_command) ... skipped 'uses a stand-in for the lp command'
+test_lp_error_reaches_the_site (test_agent.TestRealProcess.test_lp_error_reaches_the_site) ... skipped 'uses a stand-in for the lp command'
+test_missing_config (test_agent.TestRealProcess.test_missing_config) ... skipped 'uses a stand-in for the lp command'
+test_power_cut_before_printing (test_agent.TestRealProcess.test_power_cut_before_printing) ... skipped 'uses a stand-in for the lp command'
+test_power_cut_while_printing (test_agent.TestRealProcess.test_power_cut_while_printing) ... skipped 'uses a stand-in for the lp command'
+test_second_agent_refuses_to_start (test_agent.TestRealProcess.test_second_agent_refuses_to_start) ... skipped 'uses a stand-in for the lp command'
+test_stop_lets_the_current_job_finish (test_agent.TestRealProcess.test_stop_lets_the_current_job_finish) ... skipped 'uses a stand-in for the lp command'
+test_the_key_never_reaches_the_log (test_agent.TestRealProcess.test_the_key_never_reaches_the_log) ... skipped 'uses a stand-in for the lp command'
+test_a_bell_that_breaks_and_comes_back (test_agent.TestRunning.test_a_bell_that_breaks_and_comes_back) ... ok
+test_a_bell_that_cannot_be_seen (test_agent.TestRunning.test_a_bell_that_cannot_be_seen) ... ok
+test_a_bell_that_rings_during_a_poll_is_heard (test_agent.TestRunning.test_a_bell_that_rings_during_a_poll_is_heard)
+The job was saved after the site had made its list, but the number is already new. ... ok
+test_a_new_file_after_a_new_key (test_agent.TestRunning.test_a_new_file_after_a_new_key) ... ok
+test_a_site_with_a_bell_is_left_alone_until_it_rings (test_agent.TestRunning.test_a_site_with_a_bell_is_left_alone_until_it_rings) ... ok
+test_asks_when_the_site_said_even_without_a_bell (test_agent.TestRunning.test_asks_when_the_site_said_even_without_a_bell) ... ok
+test_only_a_public_file_can_be_a_bell (test_agent.TestRunning.test_only_a_public_file_can_be_a_bell) ... ok
+test_reports_quickly_and_survives_an_outage (test_agent.TestRunning.test_reports_quickly_and_survives_an_outage) ... ok
+test_strange_pauses (test_agent.TestRunning.test_strange_pauses) ... ok
+test_without_a_bell_it_asks_more_often (test_agent.TestRunning.test_without_a_bell_it_asks_more_often) ... ok
+test_file_that_is_too_large (test_agent.TestSite.test_file_that_is_too_large) ... ok
+test_key_is_never_sent_after_a_redirect (test_agent.TestSite.test_key_is_never_sent_after_a_redirect) ... ok
+test_plain_http_only_on_the_local_network (test_agent.TestSite.test_plain_http_only_on_the_local_network) ... ok
+test_refused_key (test_agent.TestSite.test_refused_key) ... ok
+test_strange_answers (test_agent.TestSite.test_strange_answers) ... ok
+test_damaged_pdf (test_windows.TestWindows.test_damaged_pdf) ... ok
+test_every_byte_reaches_a_label_printer (test_windows.TestWindows.test_every_byte_reaches_a_label_printer) ... ok
+test_list (test_windows.TestWindows.test_list) ... ok
+test_pdf (test_windows.TestWindows.test_pdf) ... ok
+test_the_viewer_is_found_under_any_name (test_windows.TestWindows.test_the_viewer_is_found_under_any_name) ... ok
+test_the_whole_agent (test_windows.TestWindows.test_the_whole_agent) ... ok
+test_unknown_printer (test_windows.TestWindows.test_unknown_printer) ... ok
+
+----------------------------------------------------------------------
+Ran 57 tests in 31.141s
+
+OK (skipped=8)
+cut off: SumatraPDF could not print the document (code 1): Windows gave no reason (0.1 s)
+empty: SumatraPDF could not print the document (code 1): Windows gave no reason (0.0 s)
+A4: 2.7 s, pages [(210, 297), (210, 297), (210, 297)], text ['', '', '']
+copies: 1.1 s, pages [(210, 297), (210, 297)], text ['', '']
+receipt: 0.6 s, pages [(216, 279)], text ['']
+receipt noscale: 0.5 s, pages [(216, 279)], text ['']
+raw to an unknown printer: Windows could not open the printer No Such Printer: The printer name is invalid.
+pdf to an unknown printer: Windows has no printer called No Such Printer
+exit code 0

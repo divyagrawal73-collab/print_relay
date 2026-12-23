@@ -1,0 +1,32 @@
+
+Caption : Microsoft Windows Server 2025 Datacenter
+Version : 10.0.26100
+
+
+Name      : Spooler
+Status    : Running
+StartType : Automatic
+
+
+Name                                                    MajorVersion
+----                                                    ------------
+Universal Print Class Driver                                       4
+Microsoft Virtual Print Class Driver                               4
+Microsoft Print To PDF                                             4
+Microsoft IPP Class Driver                                         4
+Microsoft enhanced Point and Print compatibility driver            3
+Microsoft enhanced Point and Print compatibility driver            3
+
+
+Name                   DriverName             PortName
+----                   ----------             --------
+Microsoft Print to PDF Microsoft Print To PDF PORTPROMPT:
+
+
+Name                   DriverName             PortName
+----                   ----------             --------
+Relay PDF              Microsoft Print To PDF C:\relay\out.pdf
+Relay Étiquettes       Generic / Text Only    RELAY_RAW
+Microsoft Print to PDF Microsoft Print To PDF PORTPROMPT:
+
+
